@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Games, Histories And Any AI's Ahead 2026 List</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Courier New', monospace;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 50%, #16213e 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+            color: white;
+        }
+
+        /* Animated Background */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .bg-animation::before {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(0, 255, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(255, 0, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 40% 20%, rgba(0, 255, 0, 0.1) 0%, transparent 50%);
+            animation: bgMove 20s ease-in-out infinite;
+        }
+
+        @keyframes bgMove {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            25% { transform: translate(-5%, -5%) rotate(5deg); }
+            50% { transform: translate(5%, 5%) rotate(-5deg); }
+            75% { transform: translate(-5%, 5%) rotate(3deg); }
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            padding: 40px 20px;
+            position: relative;
+        }
+
+        .header h1 {
+            font-size: 3em;
+            color: #00ffff;
+            text-shadow: 
+                0 0 10px #00ffff,
+                0 0 20px #00ffff,
+                0 0 30px #00ffff,
+                0 0 40px #ff00ff;
+            animation: titleGlow 3s ease-in-out infinite;
+            letter-spacing: 3px;
+            margin-bottom: 10px;
+        }
+
+        @keyframes titleGlow {
+            0%, 100% { 
+                text-shadow: 
+                    0 0 10px #00ffff,
+                    0 0 20px #00ffff,
+                    0 0 30px #00ffff,
+                    0 0 40px #ff00ff;
+            }
+            50% { 
+                text-shadow: 
+                    0 0 20px #00ffff,
+                    0 0 30px #00ffff,
+                    0 0 40px #00ffff,
+                    0 0 50px #ff00ff,
+                    0 0 60px #ff00ff;
+            }
+        }
+
+        .subtitle {
+            color: #ff00ff;
+            font-size: 1.2em;
+            text-shadow: 0 0 10px #ff00ff;
+            animation: subtitlePulse 2s ease-in-out infinite;
+        }
+
+        @keyframes subtitlePulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        /* VR HUD Elements */
+        .vr-hud {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            display: flex;
+            gap: 15px;
+            z-index: 100;
+        }
+
+        .hud-element {
+            background: rgba(0, 255, 255, 0.1);
+            border: 2px solid #00ffff;
+            padding: 10px 15px;
+            border-radius: 5px;
+            color: #00ffff;
+            font-size: 0.9em;
+            box-shadow: 0 0 10px rgba(0, 255, 255, 0.3);
+        }
+
+        .hud-element.active {
+            background: rgba(0, 255, 255, 0.3);
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.5);
+        }
+
+        /* Controls Panel */
+        .controls-panel {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            background: rgba(0, 0, 0, 0.8);
+            border: 2px solid #ff00ff;
+            padding: 20px;
+            border-radius: 10px;
+            z-index: 100;
+            box-shadow: 0 0 20px rgba(255, 0, 255, 0.3);
+        }
+
+        .control-btn {
+            background: linear-gradient(135deg, #00ffff, #ff00ff);
+            border: none;
+            padding: 10px 20px;
+            margin: 5px;
+            border-radius: 5px;
+            color: white;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
+        }
+
+        .control-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 20px rgba(255, 0, 255, 0.8);
+        }
+
+        /* Flexbox Container */
+        .links-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            padding: 40px 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* Neon Button Style */
+        .neon-link {
+            background: rgba(0, 0, 0, 0.6);
+            border: 2px solid #00ffff;
+            padding: 20px 30px;
+            text-decoration: none;
+            color: #ffffff;
+            font-size: 1.1em;
+            font-weight: bold;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 
+                0 0 5px #00ffff,
+                inset 0 0 5px rgba(0, 255, 255, 0.2);
+            min-width: 300px;
+            text-align: center;
+            display: block;
+        }
+
+        .neon-link::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 255, 255, 0.3), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .neon-link:hover::before {
+            left: 100%;
+        }
+
+        .neon-link:hover {
+            border-color: #ff00ff;
+            box-shadow: 
+                0 0 10px #00ffff,
+                0 0 20px #00ffff,
+                0 0 30px #ff00ff,
+                0 0 40px #ff00ff,
+                0 0 50px #ff00ff,
+                inset 0 0 20px rgba(255, 0, 255, 0.3);
+            transform: translateY(-5px) scale(1.05);
+            background: rgba(255, 0, 255, 0.1);
+            color: #00ffff;
+            text-shadow: 0 0 10px #00ffff;
+        }
+
+        .neon-link:active {
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 
+                0 0 20px #00ffff,
+                0 0 30px #00ffff,
+                0 0 40px #ff00ff,
+                0 0 50px #ff00ff,
+                0 0 60px #ff00ff;
+        }
+
+        /* Link Number Badge */
+        .link-number {
+            display: inline-block;
+            background: linear-gradient(135deg, #ff00ff, #00ffff);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 50%;
+            margin-right: 10px;
+            font-size: 0.9em;
+            box-shadow: 0 0 10px rgba(255, 0, 255, 0.5);
+        }
+
+        /* Audio Visualizer */
+        .audio-visualizer {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 200px;
+            height: 100px;
+            background: rgba(0, 0, 0, 0.8);
+            border: 2px solid #00ffff;
+            border-radius: 10px;
+            padding: 10px;
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-around;
+            z-index: 100;
+        }
+
+        .bar {
+            width: 8px;
+            background: linear-gradient(to top, #00ffff, #ff00ff);
+            border-radius: 4px;
+            transition: height 0.1s ease;
+            box-shadow: 0 0 5px #00ffff;
+        }
+
+        /* Loading Animation */
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            transition: opacity 0.5s ease;
+        }
+
+        .loading-text {
+            color: #00ffff;
+            font-size: 2em;
+            text-shadow: 0 0 20px #00ffff;
+            animation: loadingPulse 1s ease-in-out infinite;
+        }
+
+        @keyframes loadingPulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(1.1); }
+        }
+
+        /* Particle Effects */
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: #00ffff;
+            border-radius: 50%;
+            pointer-events: none;
+            animation: particleFloat 3s ease-in-out infinite;
+            box-shadow: 0 0 10px #00ffff;
+        }
+
+        @keyframes particleFloat {
+            0%, 100% { 
+                transform: translateY(0) translateX(0);
+                opacity: 1;
+            }
+            50% { 
+                transform: translateY(-100px) translateX(50px);
+                opacity: 0.5;
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2em;
+            }
+            
+            .neon-link {
+                min-width: 250px;
+                padding: 15px 20px;
+                font-size: 1em;
+            }
+            
+            .vr-hud {
+                flex-direction: column;
+                top: 10px;
+                right: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Background Animation -->
+    <div class="bg-animation"></div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-text">INITIALIZING VR SYSTEM...</div>
+    </div>
+
+    <!-- VR HUD -->
+    <div class="vr-hud">
+        <div class="hud-element" id="vrStatus">VR: ACTIVE</div>
+        <div class="hud-element" id="audioStatus">AUDIO: ON</div>
+        <div class="hud-element" id="voiceStatus">AI VOICE: READY</div>
+    </div>
+
+    <!-- Header -->
+    <div class="header">
+        <h1>New Games, Histories And Any AI's Ahead 2026 List</h1>
+        <p class="subtitle">Interactive VR Experience • December 4, 2026</p>
+    </div>
+
+    <!-- Links Container -->
+    <div class="links-container" id="linksContainer">
+        <!-- Links will be generated by JavaScript -->
+    </div>
+
+    <!-- Controls Panel -->
+    <div class="controls-panel">
+        <button class="control-btn" onclick="toggleMusic()">🎵 Music</button>
+        <button class="control-btn" onclick="toggleSoundEffects()">🔊 SFX</button>
+        <button class="control-btn" onclick="toggleAIVoice()">🗣️ AI Voice</button>
+        <button class="control-btn" onclick="createParticles()">✨ Particles</button>
+    </div>
+
+    <!-- Audio Visualizer -->
+    <div class="audio-visualizer" id="visualizer">
+        <!-- Bars will be generated by JavaScript -->
+    </div>
+
+    <script>
+        // Link Data - TOTAL 20 LINKS
+        const linksData = [
+            {
+                title: "BUY OR DIE - 7 641 Islands",
+                url: "https://ragesband1.github.io/December-4-2026-BUY-OR-DIE---7-641-Islands/"
+            },
+            {
+                title: "RESIDENT EVIL MONOPOLY - THE CURSE IN SPACESHIP DOWN TO EARTH",
+                url: "https://ragesband1.github.io/December-4-2026-RESIDENT-EVIL-MONOPOLY-THE-CURSE-IN-SPACESHIP-DOWN-TO-EARTH/"
+            },
+            {
+                title: "RESIDENT EVIL MONOPOLY - 10 PLAYERS - THE CURSE IN SPACESHIP",
+                url: "https://ragesband1.github.io/December-4-2026-RESIDENT-EVIL-MONOPOLY---10-PLAYERS---THE-CURSE-IN-SPACESHIP/"
+            },
+            {
+                title: "ART BIBLE - RESIDENT EVIL MONOPOLY",
+                url: "https://ragesband1.github.io/December-4-2026-ART-BIBLE---RESIDENT-EVIL-MONOPOLY/"
+            },
+            {
+                title: "ART BIBLE GAME - RESIDENT EVIL MONOPOLY - 10 PLAYERS",
+                url: "https://ragesband1.github.io/December-4-2026-ART-BIBLE-GAME---RESIDENT-EVIL-MONOPOLY---10-PLAYERS/"
+            },
+            {
+                title: "PATAYAN - RESIDENT EVIL THE CURSE IN SPACESHIP",
+                url: "https://ragesband1.github.io/December-4-2026-PATAYAN---RESIDENT-EVIL-THE-CURSE-IN-SPACESHIP/"
+            },
+            {
+                title: "ART BIBLE NANOGRAM - 500 HAYOP - PATAYAN",
+                url: "https://ragesband1.github.io/December-4-2026-ART-BIBLE-NANOGRAM---500-HAYOP---PATAYAN/"
+            },
+            {
+                title: "NANOGRAM 500 HAYOP - PATAYAN",
+                url: "https://ragesband1.github.io/December-4-2026-NANOGRAM-500-HAYOP---PATAYAN/"
+            },
+            {
+                title: "YEAR OF EVOLUTION DEFINITION OF AI - 100 100 - VR UI",
+                url: "https://ragesband1.github.io/December-4-2026-YEAR-OF-EVOLUTION-DEFINITION-OF-AI---100-100---VR-UI/"
+            },
+            {
+                title: "CRAZY MENU - 100 FLAVORS - 2 MINS PATAYAN",
+                url: "https://ragesband1.github.io/December-4-2026-CRAZY-MENU---100-FLAVORS---2-MINS-PATAYAN/"
+            },
+            {
+                title: "CAR GAME MONOPOLY - LEVEL 1 100 - MUTATED BRYAN",
+                url: "https://ragesband1.github.io/December-4-2026-CAR-GAME-MONOPOLY---LEVEL-1-100---MUTATED-BRYAN/"
+            },
+            {
+                title: "VIOLENT POTION - SKULL ISLAND - KONG 100 SPIRITS",
+                url: "https://ragesband1.github.io/December-4-2026-VIOLENT-POTION---SKULL-ISLAND---KONG-100-SPIRITS/"
+            },
+            {
+                title: "DOG BITE RUN - TO RACCOON CITY - 1 100",
+                url: "https://ragesband1.github.io/December-4-2026-DOG-BITE-RUN---TO-RACCOON-CITY---1-100/"
+            },
+            {
+                title: "AI Game Code Tools 2000-2026",
+                url: "https://ragesband1.github.io/December-4-2026-AI-Game-Code-Tools-2000-2026/"
+            },
+            {
+                title: "Buy or Die The Curse in Spaceship Down to Earth",
+                url: "https://ragesband1.github.io/December-4-2026-Buy-or-Die-The-Curse-in-Spaceship-Down-to-Earth/"
+            },
+            {
+                title: "THE COMBINED ALL SCRIPTS Multiverse Survival Resident Evil 2026",
+                url: "https://ragesband1.github.io/December-4-2026-THE-COMBINED-ALL-SCRIPTS-Multiverse-Survival-Resident-Evil-2026/"
+            },
+            {
+                title: "Buy or Die",
+                url: "https://ragesband1.github.io/December-4-2026-Buy-or-Die/"
+            },
+            {
+                title: "THE CURSE IN SPACESHIP DOWN TO EARTH RACCOON CITY 2026 - VR Gaming AI Hub",
+                url: "https://ragesband1.github.io/December-4-2026-THE-CURSE-IN-SPACESHIP-DOWN-TO-EARTH-RACCOON-CITY-2026---VR-Gaming-AI-Hub/"
+            },
+            {
+                title: "The Curse In Spaceship Down to Earth Part 2 By Qwen AI",
+                url: "https://ragesband1.github.io/December-4-2026-The-Curse-In-Spaceship-Down-to-Earth-Part-2-By-Qwen-AI/"
+            },
+            {
+                title: "Family Links & Visit Matrix",
+                url: "https://ragesband1.github.io/December-5-2026-Family-Links-amp-Visit-Matrix/"
+            }
+        ];
+
+        // State Management
+        let musicEnabled = false;
+        let soundEffectsEnabled = true;
+        let aiVoiceEnabled = true;
+        let audioContext = null;
+        let musicOscillator = null;
+        let musicGain = null;
+
+        // Initialize
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('loadingOverlay').style.opacity = '0';
+                setTimeout(() => {
+                    document.getElementById('loadingOverlay').style.display = 'none';
+                }, 500);
+            }, 2000);
+            
+            generateLinks();
+            initAudioVisualizer();
+            initAudioContext();
+            speakText("Welcome to the VR Gaming Hub. Select a game to explore.");
+        });
+
+        // Generate Links
+        function generateLinks() {
+            const container = document.getElementById('linksContainer');
+            
+            linksData.forEach((link, index) => {
+                const linkElement = document.createElement('a');
+                linkElement.className = 'neon-link';
+                linkElement.href = link.url;
+                linkElement.target = '_blank';
+                linkElement.innerHTML = `
+                    <span class="link-number">${index + 1}</span>
+                    ${link.title}
+                `;
+                
+                linkElement.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    handleLinkClick(link, index);
+                });
+                
+                linkElement.addEventListener('mouseenter', () => {
+                    playHoverSound();
+                    if (aiVoiceEnabled) {
+                        speakText(`Opening ${link.title}`);
+                    }
+                });
+                
+                container.appendChild(linkElement);
+            });
+        }
+
+        // Handle Link Click
+        function handleLinkClick(link, index) {
+            playClickSound();
+            
+            if (soundEffectsEnabled) {
+                playWarpSound();
+            }
+            
+            // Create visual effect
+            createClickEffect(event.clientX, event.clientY);
+            
+            // Open link after delay
+            setTimeout(() => {
+                window.open(link.url, '_blank');
+            }, 500);
+        }
+
+        // Audio Context Initialization
+        function initAudioContext() {
+            try {
+                audioContext = new (window.AudioContext || window.webkitAudioContext)();
+            } catch (e) {
+                console.log('Audio context not supported');
+            }
+        }
+
+        // Play Hover Sound
+        function playHoverSound() {
+            if (!soundEffectsEnabled || !audioContext) return;
+            
+            const oscillator = audioContext.createOscillator();
+            const gainNode = audioContext.createGain();
+            
+            oscillator.connect(gainNode);
+            gainNode.connect(audioContext.destination);
+            
+            oscillator.frequency.setValueAtTime(800, audioContext.currentTime);
+            oscillator.frequency.exponentialRampToValueAtTime(1200, audioContext.currentTime + 0.1);
+            
+            gainNode.gain.setValueAtTime(0.1, audioContext.currentTime);
+            gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.1);
+            
+            oscillator.start(audioContext.currentTime);
+            oscillator.stop(audioContext.currentTime + 0.1);
+        }
+
+        // Play Click Sound
+        function playClickSound() {
+            if (!soundEffectsEnabled || !audioContext) return;
+            
+            const oscillator = audioContext.createOscillator();
+            const gainNode = audioContext.createGain();
+            
+            oscillator.connect(gainNode);
+            gainNode.connect(audioContext.destination);
+            
+            oscillator.type = 'square';
+            oscillator.frequency.setValueAtTime(400, audioContext.currentTime);
+            oscillator.frequency.exponentialRampToValueAtTime(200, audioContext.currentTime + 0.2);
+            
+            gainNode.gain.setValueAtTime(0.2, audioContext.currentTime);
+            gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.2);
+            
+            oscillator.start(audioContext.currentTime);
+            oscillator.stop(audioContext.currentTime + 0.2);
+        }
+
+        // Play Warp Sound
+        function playWarpSound() {
+            if (!soundEffectsEnabled || !audioContext) return;
+            
+            const oscillator = audioContext.createOscillator();
+            const gainNode = audioContext.createGain();
+            
+            oscillator.connect(gainNode);
+            gainNode.connect(audioContext.destination);
+            
+            oscillator.type = 'sawtooth';
+            oscillator.frequency.setValueAtTime(200, audioContext.currentTime);
+            oscillator.frequency.exponentialRampToValueAtTime(2000, audioContext.currentTime + 0.5);
+            
+            gainNode.gain.setValueAtTime(0.15, audioContext.currentTime);
+            gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.5);
+            
+            oscillator.start(audioContext.currentTime);
+            oscillator.stop(audioContext.currentTime + 0.5);
+        }
+
+        // Toggle Music
+        function toggleMusic() {
+            musicEnabled = !musicEnabled;
+            
+            if (musicEnabled) {
+                startBackgroundMusic();
+                document.getElementById('audioStatus').classList.add('active');
+            } else {
+                stopBackgroundMusic();
+                document.getElementById('audioStatus').classList.remove('active');
+            }
+        }
+
+        // Start Background Music
+        function startBackgroundMusic() {
+            if (!audioContext) return;
+            
+            musicOscillator = audioContext.createOscillator();
+            musicGain = audioContext.createGain();
+            
+            musicOscillator.connect(musicGain);
+            musicGain.connect(audioContext.destination);
+            
+            musicOscillator.type = 'sine';
+            musicOscillator.frequency.setValueAtTime(220, audioContext.currentTime);
+            
+            musicGain.gain.setValueAtTime(0.05, audioContext.currentTime);
+            
+            musicOscillator.start(audioContext.currentTime);
+            
+            // Create melody
+            setInterval(() => {
+                if (musicEnabled && musicOscillator) {
+                    const freq = 220 + Math.random() * 440;
+                    musicOscillator.frequency.setValueAtTime(freq, audioContext.currentTime);
+                }
+            }, 2000);
+        }
+
+        // Stop Background Music
+        function stopBackgroundMusic() {
+            if (musicOscillator) {
+                musicOscillator.stop();
+                musicOscillator = null;
+            }
+        }
+
+        // Toggle Sound Effects
+        function toggleSoundEffects() {
+            soundEffectsEnabled = !soundEffectsEnabled;
+            const btn = event.target;
+            btn.textContent = soundEffectsEnabled ? '🔊 SFX' : '🔇 SFX';
+        }
+
+        // Toggle AI Voice
+        function toggleAIVoice() {
+            aiVoiceEnabled = !aiVoiceEnabled;
+            const btn = event.target;
+            btn.textContent = aiVoiceEnabled ? '🗣️ AI Voice' : '🔇 AI Voice';
+            
+            if (aiVoiceEnabled) {
+                speakText("AI Voice activated");
+            }
+        }
+
+        // Text to Speech
+        function speakText(text) {
+            if (!aiVoiceEnabled || !window.speechSynthesis) return;
+            
+            // Cancel any ongoing speech
+            window.speechSynthesis.cancel();
+            
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.rate = 0.9;
+            utterance.pitch = 1.1;
+            utterance.volume = 0.8;
+            
+            // Try to use different voices
+            const voices = window.speechSynthesis.getVoices();
+            if (voices.length > 0) {
+                // Prefer English voices
+                const englishVoice = voices.find(voice => voice.lang.startsWith('en'));
+                if (englishVoice) {
+                    utterance.voice = englishVoice;
+                }
+            }
+            
+            window.speechSynthesis.speak(utterance);
+        }
+
+        // Initialize Audio Visualizer
+        function initAudioVisualizer() {
+            const visualizer = document.getElementById('visualizer');
+            const barCount = 15;
+            
+            for (let i = 0; i < barCount; i++) {
+                const bar = document.createElement('div');
+                bar.className = 'bar';
+                bar.style.height = '10px';
+                visualizer.appendChild(bar);
+            }
+            
+            // Animate bars
+            setInterval(() => {
+                const bars = visualizer.querySelectorAll('.bar');
+                bars.forEach(bar => {
+                    const height = Math.random() * 80 + 10;
+                    bar.style.height = height + 'px';
+                });
+            }, 100);
+        }
+
+        // Create Click Effect
+        function createClickEffect(x, y) {
+            for (let i = 0; i < 10; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = x + 'px';
+                particle.style.top = y + 'px';
+                particle.style.animationDelay = (i * 0.1) + 's';
+                
+                document.body.appendChild(particle);
+                
+                setTimeout(() => {
+                    particle.remove();
+                }, 3000);
+            }
+        }
+
+        // Create Particles
+        function createParticles() {
+            for (let i = 0; i < 20; i++) {
+                setTimeout(() => {
+                    const x = Math.random() * window.innerWidth;
+                    const y = Math.random() * window.innerHeight;
+                    createClickEffect(x, y);
+                }, i * 100);
+            }
+            
+            if (soundEffectsEnabled) {
+                playWarpSound();
+            }
+        }
+
+        // Load voices when available
+        if (window.speechSynthesis) {
+            window.speechSynthesis.onvoiceschanged = () => {
+                window.speechSynthesis.getVoices();
+            };
+        }
+
+        // Keyboard shortcuts
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'm' || e.key === 'M') {
+                toggleMusic();
+            } else if (e.key === 's' || e.key === 'S') {
+                toggleSoundEffects();
+            } else if (e.key === 'v' || e.key === 'V') {
+                toggleAIVoice();
+            } else if (e.key === 'p' || e.key === 'P') {
+                createParticles();
+            }
+        });
+    </script>
+</body>
+</html>
